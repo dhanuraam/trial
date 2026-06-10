@@ -1,12 +1,15 @@
 # Precision Drive Prototype
 
-A compact, static car-driving simulator prototype that is ready to deploy on GitHub Pages.
+A GitHub Pages-ready driving prototype inspired by the relaxed road-trip feel of slowroads.io. It loads a real 5 km OpenStreetMap area around the user's chosen location, then falls back to Minecraft-style deterministic chunk generation when map data is unavailable.
 
-## What is included
+## Files
 
-- `index.html` — the complete GitHub Pages app in one file: HTML, CSS, and JavaScript.
-- `app.py` — optional local preview server only; GitHub Pages does **not** need Python.
-- `.nojekyll` — tells GitHub Pages to publish the files exactly as-is.
+- `index.html` — static site entry point for GitHub Pages.
+- `styles.css` — responsive HUD/menu/game styling.
+- `src/world.js` — geocoding, 5 km OpenStreetMap loading, coordinate projection, and chunk-world fallback generation.
+- `src/game.js` — canvas renderer, car physics, controls, mini-map, and game loop.
+- `app.py` — optional local preview server only.
+- `.nojekyll` — lets GitHub Pages serve the files directly.
 
 ## Run locally
 
@@ -14,21 +17,23 @@ A compact, static car-driving simulator prototype that is ready to deploy on Git
 python app.py
 ```
 
-Then open <http://127.0.0.1:8000/index.html>.
+Open <http://127.0.0.1:8000/>.
 
-You can also open `index.html` directly in a browser, but local serving is closer to GitHub Pages behavior.
+## How to play
 
-## Deploy to GitHub Pages
+1. Enter coordinates or a place name, or click **GPS**.
+2. Click **Load 5 km world & drive**.
+3. Drive with **WASD** or **arrow keys**.
+4. Use **Space** for a drift/handbrake, **R** to reset, and **M** to toggle the mini-map.
 
-1. Push this repository to GitHub.
-2. In the GitHub repo, open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the branch you pushed and the repository root folder (`/`).
-5. Save. GitHub Pages will publish `index.html` as the site homepage.
+## GitHub Pages deployment
 
-## Prototype notes
+1. Push these files to your GitHub repository.
+2. Open **Settings → Pages** in the repository.
+3. Choose **Deploy from a branch**.
+4. Select the branch and root folder `/`.
+5. Save. GitHub will publish `index.html` as the homepage.
 
-- The simulator starts by asking for GPS, coordinates, or a place name.
-- The driving world is generated locally in the browser to reduce data usage.
-- Google Maps, Street View, and Google Earth are opened only when the user clicks those buttons.
-- Place lookup uses a small browser-side Nominatim request with local cache; coordinates or GPS are the most precise options.
+## Car model note
+
+The referenced Free3D Bugatti Chiron model is not bundled here because GitHub Pages should run instantly and external model downloads/licensing can break the demo. The current game uses a built-in Bugatti-inspired low-poly placeholder drawn in canvas. A downloaded `.obj`/`.glb` model can be added later once the asset is stored in the repo and its license is confirmed.
